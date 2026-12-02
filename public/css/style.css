@@ -94,6 +94,8 @@ body.in-game #menu-bg { opacity: 0; }
 .welcome-chars span { animation: peek 3s ease-in-out infinite; display: inline-block; }
 .welcome-chars span:last-child { animation-delay: 1.5s; }
 .welcome-inner .tiny { color: #fff; text-shadow: 0 1px 2px rgba(0, 0, 0, .25); }
+.other-game { display: inline-block; margin-top: 14px; padding: 8px 16px; border-radius: 99px; background: rgba(40, 10, 25, .8); color: #ffd3dd; font-size: .9rem; text-decoration: none; }
+.other-game b { color: #fff; }
 @keyframes bob { 0%, 100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-10px) rotate(2deg); } }
 @keyframes peek { 0%, 100% { transform: translateX(0) rotate(0); } 25% { transform: translateX(-8px) rotate(-12deg); } 75% { transform: translateX(8px) rotate(12deg); } }
 .float-hearts { position: absolute; inset: -40px 0 0; pointer-events: none; }

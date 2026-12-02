@@ -58,10 +58,20 @@ public/js/       client: main.js (screens, prediction, HUD), world.js (Three.js 
 * **Disconnects:** if a player drops mid-round, the round pauses for both players. Reconnecting (even after a page refresh) resumes play after a 3-second countdown. If the player doesn't return within 60 seconds, the other player goes back to the lobby. Empty rooms and stale sessions are cleaned up automatically.
 * **Performance:** the whole house is merged into a few vertex-coloured meshes (about 66 draw calls per frame). Pixel ratio is capped on phones and lowered automatically if the frame rate drops. All sounds and music are synthesised in the browser, so there are no audio files to download.
 
+## 🖤 Also included: The Art of Falling
+A two-phone interactive romance at **`/falling/`** on the same server, so the same link works and nothing extra needs deploying.
+
+* 10 chapters with 50+ scenes. Each player sees their own perspective, and answers stay **secret on the server** until both players have answered. Then both answers are revealed together.
+* **Features:** Choose for Each Other (guess your partner's answer), the Secret Inbox (letters you can send at any time), five kinds of Locked Envelopes (the golden one opens only after you've both completed the red envelope's challenge), a private Secret Mission for each player in every chapter, Virtual Date Mode (8 places), Soundtrack Mode (with synthesised music), the Memory Vault, Midnight Mode, and a dashboard of meters (Chemistry, Trust, Mystery, Playfulness, Connection).
+* **Intensity:** Sweet, Flirty or Midnight. The gentler of the two players' choices is used. The game also adapts to each player: those who joke more get playful prompts, and expressive players get deeper ones. Less romantic answers are never penalised.
+* **8 endings,** decided by your shared choices, and 6 rewards: a bouquet, a playlist theme, a couple title, a date invitation, a secret story, and a love letter built from your own words.
+* **Syncing is automatic.** Save codes are still produced after every important stage as a backup. If the server restarts (for example, when a free Render instance goes to sleep), each phone restores the story from its last save.
+
 ## Tests
 ```bash
-npm test          # map reachability + 13 two-client protocol tests (full match, cheats, reconnects…)
+npm test          # Hide & Seek: map + 13 protocol tests · Art of Falling: 7 tests incl. 3 full playthroughs
 ```
+`test/e2e-falling.mjs` plays the whole romance game through the real UI on two phone-sized browsers.
 `test/e2e.mjs` is the browser test used during development. It drives a desktop session and a touch-phone session through the real UI using Playwright with Chrome:
 `node test/e2e.mjs http://localhost:3000 ./shots round` (it needs `playwright` installed).
 

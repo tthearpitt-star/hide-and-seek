@@ -6,7 +6,7 @@
   "main": "server/index.js",
   "scripts": {
     "start": "node server/index.js",
-    "test": "node --test test/map.test.js test/protocol.test.js"
+    "test": "node --test --test-concurrency=1 test/map.test.js test/protocol.test.js test/falling.test.js"
   },
   "engines": { "node": ">=18" },
   "dependencies": { "ws": "^8.18.0" },

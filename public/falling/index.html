@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b0609">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>The Art of Falling</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🖤</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/falling/style.css">
+</head>
+<body>
+  <div id="sky" aria-hidden="true"></div>
+  <div id="glow" aria-hidden="true"></div>
+
+  <main id="app">
+    <!-- welcome -->
+    <section class="screen" id="s-welcome">
+      <div class="moon" aria-hidden="true"></div>
+      <p class="kicker">a long-distance romance in ten chapters</p>
+      <h1 class="title">The Art<br><em>of</em> Falling</h1>
+      <p class="sub">Two phones. One story. Every choice belongs to both of you.</p>
+      <button class="btn primary" id="btn-begin">Begin</button>
+      <p class="fine">Best played at night 🌙 · <a href="/">Hide &amp; Seek →</a></p>
+    </section>
+
+    <!-- nickname + difficulty -->
+    <section class="screen" id="s-profile">
+      <div class="card">
+        <p class="kicker">before we begin</p>
+        <h2>Who are you tonight?</h2>
+        <label class="field"><span>Your nickname</span>
+          <input id="in-name" maxlength="14" autocomplete="nickname" placeholder="e.g. Moonchild" enterkeyhint="done">
+        </label>
+        <p class="label">How intense should the story be?</p>
+        <div class="intensity" id="intensity" role="radiogroup"></div>
+        <p class="fine">If you pick differently, the game uses the gentler setting.</p>
+        <button class="btn primary" id="btn-profile">Continue</button>
+      </div>
+    </section>
+
+    <!-- create / join / restore -->
+    <section class="screen" id="s-menu">
+      <div class="card">
+        <div class="me" id="me-chip"></div>
+        <button class="btn primary" id="btn-create">✦ Start a new story</button>
+        <div class="divider"><span>or join your partner</span></div>
+        <div class="row">
+          <input id="in-id" maxlength="6" placeholder="GAME ID" autocapitalize="characters" autocomplete="off" spellcheck="false">
+          <button class="btn" id="btn-join">Join</button>
+        </div>
+        <div id="saved-list"></div>
+        <details class="restore">
+          <summary>Continue from a save code</summary>
+          <textarea id="in-save" rows="3" placeholder="Paste the save code your partner sent you (starts with AOF1.)"></textarea>
+          <div class="row tight"><span class="label">I am</span>
+            <select id="in-slot"><option value="1">🌙 Player 1 — The Moon</option><option value="2">⭐ Player 2 — The Star</option></select>
+          </div>
+          <button class="btn" id="btn-restore">Restore story</button>
+        </details>
+        <button class="btn ghost" id="btn-edit">Change nickname / intensity</button>
+      </div>
+    </section>
+
+    <!-- lobby -->
+    <section class="screen" id="s-lobby">
+      <div class="card">
+        <p class="kicker">your game id</p>
+        <div class="gameid" id="lobby-id">------</div>
+        <div class="row center">
+          <button class="btn small" id="btn-wa">Send on WhatsApp</button>
+          <button class="btn small ghostline" id="btn-copy">Copy</button>
+        </div>
+        <div class="players" id="lobby-players"></div>
+        <div class="howto" id="lobby-howto"></div>
+        <button class="btn primary" id="btn-ready" disabled>We're ready</button>
+        <p class="fine" id="lobby-status"></p>
+        <button class="btn ghost" id="btn-leave-lobby">Leave</button>
+      </div>
+    </section>
+
+    <!-- the game -->
+    <section class="screen" id="s-game">
+      <header class="topbar">
+        <div class="tb-left">
+          <span class="chip" id="tb-id"></span>
+          <span class="partner" id="tb-partner"></span>
+        </div>
+        <div class="tb-right">
+          <button class="icon" id="btn-dash" aria-label="Dashboard">📊</button>
+          <button class="icon" id="btn-inbox" aria-label="Secret Inbox">💌<i class="badge" id="inbox-badge" hidden></i></button>
+          <button class="icon" id="btn-treasure" aria-label="Treasures">🎁<i class="badge" id="tre-badge" hidden></i></button>
+          <button class="icon" id="btn-music" aria-label="Music">🎧</button>
+        </div>
+      </header>
+      <div class="progress" id="progress"></div>
+      <div class="stage" id="stage"></div>
+    </section>
+  </main>
+
+  <!-- bottom sheets -->
+  <div class="sheet-bg" id="sheet-bg" hidden></div>
+  <aside class="sheet" id="sheet" hidden>
+    <div class="sheet-head"><h3 id="sheet-title"></h3><button class="icon" id="sheet-close" aria-label="Close">✕</button></div>
+    <div class="sheet-body" id="sheet-body"></div>
+  </aside>
+
+  <div class="toasts" id="toasts" aria-live="polite"></div>
+  <div class="conn" id="conn" hidden><div class="card small"><div class="spin"></div><p id="conn-text">Connecting…</p></div></div>
+
+  <script type="module" src="/falling/app.js"></script>
+</body>
+</html>
