@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#ff8fbf">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>Hide &amp; Seek – Couple Edition</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🙈</text></svg>">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="stylesheet" href="/css/style.css">
+  <script type="importmap">{ "imports": { "three": "/vendor/three.module.js" } }</script>
+</head>
+<body>
+  <canvas id="scene" aria-hidden="true"></canvas>
+  <div id="menu-bg"></div>
+
+  <!-- 1. Welcome -->
+  <section class="screen" id="s-welcome">
+    <div class="welcome-inner">
+      <div class="float-hearts" aria-hidden="true"><span>💗</span><span>💕</span><span>💖</span><span>💞</span><span>💗</span></div>
+      <h1 class="logo"><span class="logo-a">Hide</span><span class="logo-amp">&amp;</span><span class="logo-b">Seek</span></h1>
+      <div class="logo-sub">♥ Couple Edition ♥</div>
+      <div class="welcome-chars" aria-hidden="true"><span>🙈</span><span>🔍</span></div>
+      <button class="btn btn-big btn-pink" id="btn-play">Play</button>
+      <p class="tiny">2 players · separate phones · real-time online</p>
+    </div>
+  </section>
+
+  <!-- 2. Name + avatar -->
+  <section class="screen" id="s-profile">
+    <div class="card">
+      <h2>Who's playing?</h2>
+      <label class="field">
+        <span>Your name</span>
+        <input id="in-name" maxlength="14" autocomplete="nickname" placeholder="Sweetie" enterkeyhint="done">
+      </label>
+      <div class="avatar-grid" id="avatar-grid" role="radiogroup" aria-label="Choose your character"></div>
+      <button class="btn btn-big btn-pink" id="btn-profile-ok">Continue</button>
+    </div>
+  </section>
+
+  <!-- 3. Create / join -->
+  <section class="screen" id="s-menu">
+    <div class="card">
+      <div class="me-chip" id="me-chip"></div>
+      <h2>Let's play together</h2>
+      <button class="btn btn-big btn-pink" id="btn-create">✨ Create Room</button>
+      <div class="or"><span>or join your partner</span></div>
+      <div class="code-entry">
+        <input id="in-code" maxlength="6" autocapitalize="characters" autocomplete="off" spellcheck="false" placeholder="ROOM CODE" inputmode="text" enterkeyhint="go">
+        <button class="btn btn-blue" id="btn-join">Join</button>
+      </div>
+      <button class="btn btn-ghost" id="btn-edit-profile">Change name / character</button>
+    </div>
+  </section>
+
+  <!-- 4 + 5. Lobby & ready-up -->
+  <section class="screen" id="s-lobby">
+    <div class="card lobby-card">
+      <div class="lobby-top">
+        <div class="code-label">Room code</div>
+        <div class="code-big" id="lobby-code">------</div>
+        <div class="code-actions">
+          <button class="btn btn-small btn-blue" id="btn-copy">📋 Copy</button>
+          <button class="btn btn-small btn-purple" id="btn-share">💌 Invite</button>
+        </div>
+      </div>
+      <div class="notice" id="lobby-notice" hidden></div>
+      <div class="players" id="lobby-players"></div>
+      <div class="lobby-status" id="lobby-status">Waiting for your partner…</div>
+      <button class="btn btn-big btn-green" id="btn-ready" disabled>I'm Ready!</button>
+      <details class="rules">
+        <summary>How to play</summary>
+        <ul>
+          <li>🙈 <b>Hider</b> gets 20 s to hide — in wardrobes, under the bed, behind furniture or walls.</li>
+          <li>🔍 <b>Seeker</b> then has 90 s to search spots and catch the hider.</li>
+          <li>❤️ Hidden? Your heartbeat tells you how close the seeker is.</li>
+          <li>🔄 Roles switch every round. First to 5 wins!</li>
+        </ul>
+      </details>
+      <button class="btn btn-ghost" id="btn-leave-lobby">Leave room</button>
+    </div>
+  </section>
+
+  <!-- 9 + 10. Championship + rematch -->
+  <section class="screen" id="s-champion">
+    <div class="card champ-card">
+      <div class="trophy" aria-hidden="true">🏆</div>
+      <div class="champ-title" id="champ-title">Champion!</div>
+      <div class="champ-name" id="champ-name"></div>
+      <div class="final-score" id="final-score"></div>
+      <div class="history" id="history"></div>
+      <div class="rematch-box" id="rematch-box"></div>
+      <button class="btn btn-big btn-pink" id="btn-rematch">🔁 Rematch</button>
+      <button class="btn btn-ghost" id="btn-leave-champ">Leave room</button>
+    </div>
+  </section>
+
+  <!-- 6–8. In-game HUD and overlays -->
+  <section id="hud" hidden>
+    <div class="hud-top">
+      <div class="score-pill me" id="hud-me"></div>
+      <div class="timer-box">
+        <div class="round-label" id="hud-round">Round 1</div>
+        <div class="timer" id="hud-timer">0:00</div>
+        <div class="phase-label" id="hud-phase"></div>
+      </div>
+      <div class="score-pill them" id="hud-them"></div>
+    </div>
+    <div class="hud-sub">
+      <div class="role-badge" id="hud-role"></div>
+      <div class="where" id="hud-where"></div>
+    </div>
+    <div class="heart-meter" id="heart" hidden><span class="heart">❤️</span><span id="heart-label">Safe</span></div>
+    <div class="hud-tr">
+      <button class="icon-btn" id="btn-emote" aria-label="Send a reaction">😊</button>
+      <button class="icon-btn" id="btn-music" aria-label="Toggle music">🎵</button>
+      <button class="icon-btn" id="btn-sound" aria-label="Toggle sound">🔊</button>
+      <button class="icon-btn" id="btn-menu" aria-label="Menu">☰</button>
+    </div>
+    <div class="emote-picker" id="emote-picker" hidden></div>
+    <div class="toast-zone" id="toasts" aria-live="polite"></div>
+    <div class="prompt" id="prompt" hidden></div>
+    <div class="key-hints" id="key-hints">WASD move · drag mouse to look · <b>E</b> interact · <b>Q</b> hide · <b>Shift</b> sprint · <b>Space</b> jump</div>
+
+    <!-- touch controls -->
+    <div id="touch" hidden>
+      <div class="joy-zone" id="joy-zone"><div class="joy-base" id="joy-base"><div class="joy-knob" id="joy-knob"></div></div></div>
+      <div class="action-cluster">
+        <button class="act-btn act-hide" id="btn-hide" hidden><span class="ico">🙈</span><span class="lbl">Hide</span></button>
+        <button class="act-btn act-main" id="btn-interact" disabled><span class="ico">✋</span><span class="lbl">Interact</span></button>
+        <button class="act-btn act-sprint" id="btn-sprint"><span class="ico">⚡</span><span class="stam"><i id="stam-fill"></i></span></button>
+        <button class="act-btn act-jump" id="btn-jump"><span class="ico">⤴</span></button>
+      </div>
+    </div>
+    <div class="stamina-desk" id="stam-desk"><i id="stam-fill-desk"></i></div>
+
+    <!-- overlays -->
+    <div class="ov" id="ov-countdown" hidden>
+      <div class="cd-round" id="cd-round">Round 1</div>
+      <div class="cd-role" id="cd-role"></div>
+      <div class="cd-tip" id="cd-tip"></div>
+      <div class="cd-num" id="cd-num">3</div>
+    </div>
+    <div class="ov ov-blind" id="ov-blind" hidden>
+      <div class="blind-eyes">🙈</div>
+      <div class="blind-title">Counting…</div>
+      <div class="blind-num" id="blind-num">20</div>
+      <div class="blind-tip"><span id="blind-name">Your partner</span> is hiding. No peeking!</div>
+    </div>
+    <div class="ov-banner" id="banner" hidden></div>
+    <div class="ov-hidden" id="ov-hidden" hidden><div class="hid-label" id="hid-label">Hiding</div></div>
+    <div class="ov" id="ov-result" hidden>
+      <div class="res-card">
+        <div class="res-round" id="res-round"></div>
+        <div class="res-title" id="res-title"></div>
+        <div class="res-avatar" id="res-avatar"></div>
+        <div class="res-detail" id="res-detail"></div>
+        <div class="res-plus" id="res-plus">+1</div>
+        <div class="res-score" id="res-score"></div>
+        <div class="res-next" id="res-next"></div>
+      </div>
+    </div>
+    <div class="ov ov-dim" id="ov-paused" hidden>
+      <div class="card small-card">
+        <div class="spinner"></div>
+        <h3 id="paused-title">Partner disconnected</h3>
+        <p id="paused-text">Waiting for them to come back…</p>
+        <button class="btn btn-ghost" id="btn-leave-paused">Leave room</button>
+      </div>
+    </div>
+    <div class="ov ov-dim" id="ov-menu" hidden>
+      <div class="card small-card">
+        <h3>Paused menu</h3>
+        <p class="tiny">The game keeps running for your partner.</p>
+        <button class="btn btn-blue" id="btn-resume">Back to game</button>
+        <button class="btn btn-ghost" id="btn-leave-game">Leave room</button>
+      </div>
+    </div>
+  </section>
+
+  <div id="confetti" aria-hidden="true"></div>
+
+  <!-- connection / loading -->
+  <div class="conn" id="conn" hidden>
+    <div class="card small-card">
+      <div class="spinner"></div>
+      <h3 id="conn-title">Connecting…</h3>
+      <p id="conn-text">Getting the house ready</p>
+      <button class="btn btn-blue" id="btn-retry" hidden>Retry now</button>
+    </div>
+  </div>
+  <div class="global-toasts" id="gtoasts" aria-live="polite"></div>
+  <div class="rotate-hint" id="rotate-hint">Tip: turn your phone sideways for the best view ↻</div>
+
+  <noscript><p style="padding:2em;text-align:center">This game needs JavaScript.</p></noscript>
+  <script type="module" src="/js/main.js"></script>
+</body>
+</html>

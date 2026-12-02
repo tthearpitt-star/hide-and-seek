@@ -1,0 +1,14 @@
+{
+  "name": "hide-and-seek-couple-edition",
+  "version": "1.0.0",
+  "description": "Real-time 2-player 3D Hide & Seek with an authoritative Node.js server",
+  "type": "module",
+  "main": "server/index.js",
+  "scripts": {
+    "start": "node server/index.js",
+    "test": "node --test test/map.test.js test/protocol.test.js"
+  },
+  "engines": { "node": ">=18" },
+  "dependencies": { "ws": "^8.18.0" },
+  "license": "MIT"
+}
